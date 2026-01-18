@@ -31,14 +31,3 @@ function saveFile() {
 
   alert("Your feedback has been saved!");
 }
-
-function loadFile(event) {
-  const file = event.target.files[0];
-  if (!file) return;
-
-  const reader = new FileReader();
-  reader.onload = function(e) {
-    document.getElementById("note").value = e.target.result;
-  };
-  reader.readAsText(file);
-}
