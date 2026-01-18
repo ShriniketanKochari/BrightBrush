@@ -22,11 +22,11 @@
 <nav class="navbar">
   <h2>BrightBrush</h2>
   <ul>
-    <li><a href="#home"><i class="fa fa-house"></i>Home</a></li>
-    <li><a href="#services"><i class="fa fa-paint-roller"></i>Services</a></li>
-    <li><a href="#about"><i class="fa fa-info-circle"></i>About</a></li>
-    <li><a href="#works"><i class="fa fa-images"></i>Our Work</a></li>
-    <li><a href="#contact"><i class="fa fa-envelope"></i>Contact</a></li>
+    <li><button onclick="scrollToHome()" href="#home"><i class="fa fa-house"></i>Home</button></li>
+    <li><button onclick="scrollToService()" href="#services"><i class="fa fa-paint-roller"></i>Services</button></li>
+    <li><button onclick="scrollToAbout()" href="#about"><i class="fa fa-info-circle"></i>About</button></li>
+    <li><button onclick="scrollToWorks()" href="#works"><i class="fa fa-images"></i>Our Work</button></li>
+    <li><button onclick="scrollToContact()" href="#contact"><i class="fa fa-envelope"></i>Contact</button></li>
   </ul>
 </nav>
 
@@ -131,41 +131,12 @@
   <h2>Customer Feedback</h2>
   <div class="feedback-list" id="feedbackList">
   </div>
-  <form id="feedbackForm" onsubmit="addFeedback(event)">
-    <textarea id="customerFeedback" placeholder="Your Feedback" required></textarea>
-    <button type="submit">Submit Feedback</button>
+  <form id="feedbackForm">
+    <textarea id="note" placeholder="Your Feedback" required></textarea>
+    <button onclick="saveFile()">Submit Feedback</button>
+    <input type="file" accept=".txt" onchange="loadFile(event)">
   </form>
 </section>
-
-<textarea id="note" rows="10" cols="50" placeholder="Write something here..."></textarea>
-<br><br>
-
-<button onclick="saveFile()">Save to Notepad</button>
-<input type="file" accept=".txt" onchange="loadFile(event)">
-
-<script>
-function saveFile() {
-    const text = document.getElementById("note").value;
-    const blob = new Blob([text], { type: "text/plain" });
-    const link = document.createElement("a");
-
-    link.href = URL.createObjectURL(blob);
-    link.download = "notes.txt";
-    link.click();
-}
-
-function loadFile(event) {
-    const file = event.target.files[0];
-    if (!file) return;
-
-    const reader = new FileReader();
-    reader.onload = function(e) {
-        document.getElementById("note").value = e.target.result;
-    };
-    reader.readAsText(file);
-}
-</script>
-
 
 <br><br>
 <p class="tq">Thank you for visitng our website!</p>
