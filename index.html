@@ -136,6 +136,37 @@
     <button type="submit">Submit Feedback</button>
   </form>
 </section>
+
+<textarea id="note" rows="10" cols="50" placeholder="Write something here..."></textarea>
+<br><br>
+
+<button onclick="saveFile()">Save to Notepad</button>
+<input type="file" accept=".txt" onchange="loadFile(event)">
+
+<script>
+function saveFile() {
+    const text = document.getElementById("note").value;
+    const blob = new Blob([text], { type: "text/plain" });
+    const link = document.createElement("a");
+
+    link.href = URL.createObjectURL(blob);
+    link.download = "notes.txt";
+    link.click();
+}
+
+function loadFile(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+
+    const reader = new FileReader();
+    reader.onload = function(e) {
+        document.getElementById("note").value = e.target.result;
+    };
+    reader.readAsText(file);
+}
+</script>
+
+
 <br><br>
 <p class="tq">Thank you for visitng our website!</p>
 <br>
@@ -145,3 +176,6 @@
 
 </body>
 </html>
+
+
+ 
