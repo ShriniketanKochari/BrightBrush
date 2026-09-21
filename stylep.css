@@ -16,11 +16,14 @@ body {
 
 /* Navbar */
 .navbar {
+    position: sticky;
+    top: 0;
     background: #270074;
     color: white;
     display: flex;
     justify-content: space-between;
-    padding: 15px 30px;;
+    padding: 15px 30px;
+    z-index: 1000;
 }
 .navbar ul {
     list-style: none;
@@ -49,6 +52,7 @@ body {
         border-radius: 4px;
         float: none;
         display: block;
+        position: sticky;
     }
 }
 .navbar i {

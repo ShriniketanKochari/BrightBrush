@@ -15,8 +15,22 @@ function scrollToContact() {
     document.getElementById("contact").scrollIntoView({ behavior: "smooth" });
   }
 
+function validatePhoneNumber(phone) {
+  const phoneString = phone.toString();
+  return phoneString.length === 10 && /^\d{10}$/.test(phoneString);
+}
+
 function submitForm(event) {
   event.preventDefault();
+  const phoneInput = document.getElementById('phone');
+  const phoneError = document.getElementById('phoneError');
+  
+  if (!validatePhoneNumber(phoneInput.value)) {
+    phoneError.style.display = 'block';
+    return;
+  }
+  
+  phoneError.style.display = 'none';
   alert("Thank you! We will contact you shortly.");
 }
 

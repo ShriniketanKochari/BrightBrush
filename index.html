@@ -121,6 +121,8 @@
   <form onsubmit="submitForm(event)">
     <input type="text" placeholder="Your Name" required>
     <input type="email" placeholder="Your Email" required>
+    <input type="number" id="phone" placeholder="Your Phone Number (10 digits)" required>
+    <span id="phoneError" style="color: red; display: none; font-size: 14px;">Phone number must be exactly 10 digits</span>
     <textarea placeholder="Project Details"></textarea>
     <button type="submit">Submit</button>
   </form>
